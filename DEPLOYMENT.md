@@ -74,11 +74,11 @@ and not suited to 50 students starting at once.
 
 Suggestions for the content itself, roughly in order of value:
 
-1. **A course website.** Build the notebooks into a static site with
-   [Jupyter Book](https://jupyterbook.org) and publish it on GitHub Pages. Each
-   page gets "launch on Binder / Colab" buttons, so students read in the browser
-   and launch only when they want to run code. A GitHub Actions workflow can
-   rebuild it on every push.
+1. **A course website.** Done: `myst.yml` (Jupyter Book 2) builds the
+   notebooks, `index.md` and `teachers.md` into a site, and
+   `.github/workflows/deploy-book.yml` publishes it to
+   https://camsonne.github.io/JLab-analysis-tutorials/ on every push to `main`.
+   Pages show saved outputs; refresh them with `tools/execute_notebook.py`.
 2. **A learning path.** Order the notebooks and add a short "start here" page:
    `main` (the physics and detectors) → `markdown` (using Jupyter) → `uproot`
    (Python, runs anywhere) → `pyroot` → `root` (C++). Starting with uproot means

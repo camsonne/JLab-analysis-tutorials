@@ -1,0 +1,43 @@
+# Jupyter Book 2 configuration. Build locally with:
+#   pip install "jupyter-book>=2" && jupyter book start      (live preview)
+#   jupyter book build --html                                (static site in _build/html)
+# The GitHub Actions workflow .github/workflows/deploy-book.yml publishes it to GitHub Pages.
+version: 1
+project:
+  title: Data Analysis with Jefferson Lab Hall A Data
+  description: Interactive tutorials on analysing nuclear physics data with ROOT, PyROOT and uproot, using real data from the Hall A GMn experiment at Jefferson Lab.
+  keywords: [nuclear physics, data analysis, ROOT, uproot, Jupyter, Jefferson Lab, education]
+  github: https://github.com/camsonne/JLab-analysis-tutorials
+  # Notebooks are shown with their saved outputs; they are not run during the build.
+  # "Run live" uses mybinder.org to execute cells on a page.
+  jupyter:
+    binder:
+      repo: camsonne/JLab-analysis-tutorials
+      ref: main
+  exclude:
+    - README.md
+    - DEPLOYMENT.md
+    - _build/**
+  toc:
+    - file: index.md
+    - title: The experiment
+      children:
+        - file: main.ipynb
+    - title: Learn the tools
+      children:
+        - file: markdown.ipynb
+        - file: uproot.ipynb
+        - file: pyroot.ipynb
+        - file: root.ipynb
+    - title: For teachers
+      children:
+        - file: teachers.md
+site:
+  template: book-theme
+  options:
+    folders: true
+  actions:
+    - title: Launch on Binder
+      url: https://mybinder.org/v2/gh/camsonne/JLab-analysis-tutorials/main?urlpath=lab
+    - title: GitHub
+      url: https://github.com/camsonne/JLab-analysis-tutorials

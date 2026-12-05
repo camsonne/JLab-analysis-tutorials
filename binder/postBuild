@@ -2,7 +2,10 @@
 # Register the ROOT C++ kernel if the conda package did not already do it.
 set -e
 if ! jupyter kernelspec list | grep -q '^ *root '; then
-  for d in "$CONDA_PREFIX/etc/notebook/kernels/root" "$CONDA_PREFIX/etc/root/notebook/kernels/root"; do
+  ROOT_PY=$(python -c "import ROOT, os; print(os.path.dirname(ROOT.__file__))" 2>/dev/null || true)
+  for d in "$CONDA_PREFIX/etc/notebook/kernels/root" \
+           "$CONDA_PREFIX/etc/root/notebook/kernels/root" \
+           "$ROOT_PY/etc/notebook/kernels/root"; do
     if [ -d "$d" ]; then
       jupyter kernelspec install "$d" --sys-prefix --name root
       break

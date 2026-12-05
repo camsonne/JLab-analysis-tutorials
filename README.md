@@ -1,11 +1,14 @@
 # Data Analysis of Hall A Using ROOT Applications in Jupyter
 
 [![Launch on Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/camsonne/JLab-analysis-tutorials/main?urlpath=lab/tree/README.md)
+[![Website](https://img.shields.io/badge/website-tutorials-blue)](https://camsonne.github.io/JLab-analysis-tutorials/)
 [![Open uproot tutorial in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/camsonne/JLab-analysis-tutorials/blob/main/uproot.ipynb)
 
 This repository continues the tutorials first written by high-school and SULI students in [JeffersonLab/JupyterAnalysis](https://github.com/JeffersonLab/JupyterAnalysis); the full history is kept here.
 
 ## Run the tutorials (no JLab account needed)
+
+Read them as a website: **https://camsonne.github.io/JLab-analysis-tutorials/**
 
 | Where | Who it is for | Notebooks that work | What you need |
 |---|---|---|---|
