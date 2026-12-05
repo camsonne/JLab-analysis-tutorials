@@ -1,0 +1,6 @@
+# Python-only track (uproot notebook): works on Google Colab, Kaggle, a laptop.
+# For ROOT/PyROOT use binder/environment.yml instead.
+uproot
+awkward
+numpy
+matplotlib

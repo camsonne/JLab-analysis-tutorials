@@ -1,0 +1,14 @@
+# Environment for mybinder.org (and for anyone with conda/mamba):
+#   mamba env create -f binder/environment.yml && conda activate jupyteranalysis
+name: jupyteranalysis
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - root            # ROOT C++ kernel and PyROOT
+  - uproot
+  - awkward
+  - numpy
+  - matplotlib
+  - jupyterlab
+  - metakernel      # used by the ROOT C++ kernel
