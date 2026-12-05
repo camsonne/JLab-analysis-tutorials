@@ -159,6 +159,6 @@ cython_debug/
 #  option (not recommended) you can uncomment the following to ignore the entire idea folder.
 #.idea/
 
-# Tutorial data downloaded by tutorial_data.py
-data/
+# ROOT files: keep only the small tutorial sample in git
 *.root
+!data/gmn_13747_tutorial_sample.root

@@ -1,23 +1,27 @@
 #!/usr/bin/env python3
 """Make the small public data file used by the online tutorials.
 
-Run this once on a JLab machine with ROOT (ifarm or JupyterHub):
+The full replay file is 1.5 GB with 829 branches; the notebooks use 13 of them
+(about 2 MB). This script copies just those branches into a new file with the
+same tree name, branch names and "Ndata.*" counters, so every notebook, ROOT
+C++ included, runs on it unchanged.
 
-    python3 tools/make_public_sample.py            # all events
-    python3 tools/make_public_sample.py -n 50000   # first 50k events
+It needs only uproot and runs anywhere: by default it streams the needed
+branches from hallaweb over HTTPS, so nothing large is downloaded.
 
-It keeps only the branches the notebooks use (plus the Podd "Ndata.*" counters
-for the array branches), so the file keeps the original tree layout and every
-notebook, ROOT C++ included, runs unchanged. Upload the output as an asset of a
-GitHub release tagged ``data-v1`` (or put it on Zenodo and update DATA_URLS in
-tutorial_data.py).
+    pip install uproot awkward aiohttp
+    python3 tools/make_public_sample.py                     # from hallaweb
+    python3 tools/make_public_sample.py -i /lustre19/...    # on the JLab farm
+
+Then attach the output to a GitHub release tagged ``data-v1`` (the address
+tutorial_data.py and root.ipynb use), or commit it under ``data/``.
 """
 import argparse
 import os
 
-import ROOT
+import uproot
 
-SOURCE = ("/lustre19/expphy/volatile/halla/sbs/seeds/rootfiles/"
+SOURCE = ("https://hallaweb.jlab.org/users/camsonne/SULI/"
           "hcal_gmn_fullreplay_13747_stream0_seg0_0.root")
 OUTPUT = "gmn_13747_tutorial_sample.root"
 
@@ -33,30 +37,30 @@ BRANCHES = [
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("-i", "--input", default=SOURCE)
+    ap.add_argument("-i", "--input", default=SOURCE, help="path or URL of the full file")
     ap.add_argument("-o", "--output", default=OUTPUT)
-    ap.add_argument("-n", "--events", type=int, default=-1,
+    ap.add_argument("-n", "--events", type=int, default=None,
                     help="number of events to keep (default: all)")
     args = ap.parse_args()
 
-    fin = ROOT.TFile.Open(args.input)
-    tree = fin.Get("T")
-    tree.SetBranchStatus("*", 0)
-    for name in BRANCHES:
-        if not tree.GetBranch(name):
-            raise SystemExit(f"Branch {name} is not in {args.input}")
-        tree.SetBranchStatus(name, 1)
-        if tree.GetBranch("Ndata." + name):
-            tree.SetBranchStatus("Ndata." + name, 1)
+    # trust_env: honour http(s)_proxy settings, as on many campus networks.
+    options = {"client_kwargs": {"trust_env": True}} if "://" in args.input else {}
+    tree = uproot.open(args.input, **options)["T"]
+    missing = [b for b in BRANCHES if b not in tree]
+    if missing:
+        raise SystemExit(f"Not in {args.input}: {missing}")
+    data = tree.arrays(BRANCHES, entry_stop=args.events, how=dict)
 
-    # LZMA (2xx): smallest file, and uproot reads it with no extra packages.
-    fout = ROOT.TFile(args.output, "RECREATE", "", 207)
-    out = tree.CloneTree(args.events)
-    out.Write()
-    n = out.GetEntries()
-    fout.Close()
+    # Podd names the array counters "Ndata.<branch>"; keep that so TTree::Draw
+    # expressions like "bb.tr.vz[0]" behave as on the original file.
+    with uproot.recreate(args.output, compression=uproot.LZMA(7)) as out:
+        out.mktree("T", {b: data[b].type for b in BRANCHES},
+                   counter_name=lambda name: "Ndata." + name,
+                   title=tree.title)
+        out["T"].extend(data)
 
-    print(f"Wrote {n} events, {len(BRANCHES)} branches to {args.output} "
+    print(f"Wrote {tree.num_entries if args.events is None else args.events} events, "
+          f"{len(BRANCHES)} branches to {args.output} "
           f"({os.path.getsize(args.output) / 1e6:.1f} MB)")
 
 

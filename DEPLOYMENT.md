@@ -16,28 +16,42 @@ and on free public services.
 
 | File | What it does |
 |---|---|
-| `tutorial_data.py` | Finds the data file: the `TUTORIAL_DATA` variable if set, else the JLab farm path, else a local copy, else downloads a public copy into `data/`. Used by the PyROOT and uproot notebooks. |
-| `root.ipynb` (first cell) | Same logic in C++: reads the farm file if it exists, otherwise `TFile::Open(url, "CACHEREAD")` downloads the public copy once. |
-| `tools/make_public_sample.py` | Run on ifarm: copies only the 13 branches the notebooks use into a small file with the same tree layout. |
-| `binder/environment.yml`, `binder/postBuild` | Conda-forge environment with ROOT, PyROOT, uproot and the ROOT C++ kernel. mybinder.org builds it from here, and it also works for a laptop install. |
+| `data/gmn_13747_tutorial_sample.root` | 1.4 MB copy of run 13747 (all 31,213 events, the 13 branches the notebooks use, same tree and branch names). Checked identical to the original, value by value. |
+| `tutorial_data.py` | Finds the data: `TUTORIAL_DATA` if set → the JLab farm file → the sample in `data/` → download the sample from GitHub (Colab) → stream the full file from hallaweb. |
+| `root.ipynb` (first cell) | Same order in C++. |
+| `tools/make_public_sample.py` | Rebuilds the sample with uproot, streaming only the needed branches from hallaweb (or reading the farm copy). Add a branch to its list when a lesson needs it, rerun, commit. |
+| `binder/environment.yml`, `binder/postBuild` | Conda-forge environment with ROOT, PyROOT, uproot and the ROOT C++ kernel, for mybinder.org or a laptop. |
 | `requirements.txt` | Python-only environment for the uproot notebook (Colab, Kaggle, pip). |
+
+### Streaming from hallaweb
+
+`hallaweb.jlab.org` serves the full file (1.5 GB, 829 branches) with HTTP range
+requests, so uproot and ROOT can read just the branches a cell uses. Measured
+from a cloud machine: opening took 0.5 s and reading all 13 tutorial branches
+(1.6 MB) about 1 s. Streaming is the fallback, and the way to give advanced
+students the other 816 branches without a download:
+
+```python
+import uproot
+T = uproot.open("https://hallaweb.jlab.org/users/camsonne/SULI/hcal_gmn_fullreplay_13747_stream0_seg0_0.root")["T"]
+```
+
+uproot needs `aiohttp` for this (in both environment files). In C++/PyROOT,
+`TFile::Open("https://...")` needs a ROOT built with Davix, which conda-forge
+ROOT is. Students behind a proxy may need
+`uproot.open(url, client_kwargs={"trust_env": True})`.
 
 ## Still to do before it works for outside students
 
-1. **Publish the data sample** (needs a JLab account):
-   ```bash
-   python3 tools/make_public_sample.py
-   ```
-   Then create a GitHub release in this repository tagged `data-v1` and attach
-   `gmn_13747_tutorial_sample.root` to it. The URL in `tutorial_data.py` and
-   `root.ipynb` already points there. Check with Hall A / the SBS collaboration
-   that releasing this skim publicly is fine; a hallaweb copy of the full file is
-   already public and is used as the fallback. For a citable, permanent copy,
-   also deposit it on [Zenodo](https://zenodo.org) (gives a DOI) and add that
-   URL to `DATA_URLS`.
-2. **Merge to `main`** so the Binder and Colab badges point at working files.
+1. **Make the repository public** (Settings → General → Change visibility).
+   Binder, Colab and the sample download from raw.githubusercontent.com only
+   work on a public repository.
+2. **Check with Hall A / SBS** that publishing this 13-branch sample is fine.
+   The full file is already public on hallaweb.
 3. **Try the Binder link once** to warm its cache and confirm the ROOT C++
    kernel shows up (`binder/postBuild` registers it if conda did not).
+4. Optionally, deposit the sample on [Zenodo](https://zenodo.org) for a DOI so
+   the dataset can be cited.
 
 ## Hosting options compared
 

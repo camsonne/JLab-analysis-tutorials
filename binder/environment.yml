@@ -8,6 +8,7 @@ dependencies:
   - root            # ROOT C++ kernel and PyROOT
   - uproot
   - awkward
+  - aiohttp       # lets uproot stream files over HTTPS
   - numpy
   - matplotlib
   - jupyterlab

@@ -2,5 +2,6 @@
 # For ROOT/PyROOT use binder/environment.yml instead.
 uproot
 awkward
+aiohttp   # lets uproot stream files over HTTPS
 numpy
 matplotlib

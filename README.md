@@ -14,7 +14,7 @@ This repository continues the tutorials first written by high-school and SULI st
 | Your own computer | Students who want to keep working | All | `mamba env create -f binder/environment.yml`, or `pip install -r requirements.txt` for the uproot notebook only. |
 | [JLab JupyterHub](https://jupyterhub.jlab.org) | JLab users | All | A JLab account. |
 
-The notebooks find the data by themselves: on the JLab farm they read the full replay file, and anywhere else they download a small public copy into `data/` (see [`tutorial_data.py`](tutorial_data.py)). See [DEPLOYMENT.md](DEPLOYMENT.md) for how this is set up and the plan for a full online course.
+The notebooks find the data by themselves: on the JLab farm they read the full 1.5 GB replay file; anywhere else they use [`data/gmn_13747_tutorial_sample.root`](data/), a 1.4 MB copy of the same 31,213 events with only the 13 branches the tutorials use. Colab downloads it, and if that fails the notebooks stream the needed parts of the full file from hallaweb.jlab.org (see [`tutorial_data.py`](tutorial_data.py)). See [DEPLOYMENT.md](DEPLOYMENT.md) for how this is set up and the plan for a full online course.
 
 Contents
 * [Run the tutorials](#run-the-tutorials-no-jlab-account-needed)
