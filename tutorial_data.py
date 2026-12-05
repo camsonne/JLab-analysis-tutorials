@@ -27,7 +27,7 @@ JLAB_PATH = "/lustre19/expphy/volatile/halla/sbs/seeds/rootfiles/" + FULL_NAME
 # tools/make_public_sample.py and attached to a GitHub release; the second is
 # the full file on hallaweb.
 DATA_URLS = [
-    "https://github.com/JeffersonLab/JupyterAnalysis/releases/download/data-v1/" + FILE_NAME,
+    "https://github.com/camsonne/JLab-analysis-tutorials/releases/download/data-v1/" + FILE_NAME,
     "https://hallaweb.jlab.org/users/camsonne/SULI/" + FULL_NAME,
 ]
 

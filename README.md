@@ -1,14 +1,16 @@
 # Data Analysis of Hall A Using ROOT Applications in Jupyter
 
-[![Launch on Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/JeffersonLab/JupyterAnalysis/main?urlpath=lab/tree/README.md)
-[![Open uproot tutorial in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/JeffersonLab/JupyterAnalysis/blob/main/uproot.ipynb)
+[![Launch on Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/camsonne/JLab-analysis-tutorials/main?urlpath=lab/tree/README.md)
+[![Open uproot tutorial in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/camsonne/JLab-analysis-tutorials/blob/main/uproot.ipynb)
+
+This repository continues the tutorials first written by high-school and SULI students in [JeffersonLab/JupyterAnalysis](https://github.com/JeffersonLab/JupyterAnalysis); the full history is kept here.
 
 ## Run the tutorials (no JLab account needed)
 
 | Where | Who it is for | Notebooks that work | What you need |
 |---|---|---|---|
-| [mybinder.org](https://mybinder.org/v2/gh/JeffersonLab/JupyterAnalysis/main?urlpath=lab/tree/README.md) | Anyone, in the browser | All (ROOT C++, PyROOT, uproot) | Nothing. First start can take a few minutes; idle sessions stop after ~10 min and files are not saved. |
-| [Google Colab](https://colab.research.google.com/github/JeffersonLab/JupyterAnalysis/blob/main/uproot.ipynb) | Anyone with a Google account | `uproot.ipynb` (Python only) | A Google account. |
+| [mybinder.org](https://mybinder.org/v2/gh/camsonne/JLab-analysis-tutorials/main?urlpath=lab/tree/README.md) | Anyone, in the browser | All (ROOT C++, PyROOT, uproot) | Nothing. First start can take a few minutes; idle sessions stop after ~10 min and files are not saved. |
+| [Google Colab](https://colab.research.google.com/github/camsonne/JLab-analysis-tutorials/blob/main/uproot.ipynb) | Anyone with a Google account | `uproot.ipynb` (Python only) | A Google account. |
 | Your own computer | Students who want to keep working | All | `mamba env create -f binder/environment.yml`, or `pip install -r requirements.txt` for the uproot notebook only. |
 | [JLab JupyterHub](https://jupyterhub.jlab.org) | JLab users | All | A JLab account. |
 
