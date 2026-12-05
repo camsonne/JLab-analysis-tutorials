@@ -13,7 +13,7 @@ Read them as a website: **https://camsonne.github.io/JLab-analysis-tutorials/**
 | Where | Who it is for | Notebooks that work | What you need |
 |---|---|---|---|
 | [mybinder.org](https://mybinder.org/v2/gh/camsonne/JLab-analysis-tutorials/main?urlpath=lab/tree/README.md) | Anyone, in the browser | All (ROOT C++, PyROOT, uproot) | Nothing. First start can take a few minutes; idle sessions stop after ~10 min and files are not saved. |
-| [Google Colab](https://colab.research.google.com/github/camsonne/JLab-analysis-tutorials/blob/main/uproot.ipynb) | Anyone with a Google account | `uproot.ipynb` (Python only) | A Google account. |
+| [Google Colab](https://colab.research.google.com/github/camsonne/JLab-analysis-tutorials/blob/main/uproot.ipynb) | Anyone with a Google account | `uproot.ipynb`, `nps.ipynb` (Python only) | A Google account. |
 | Your own computer | Students who want to keep working | All | `mamba env create -f binder/environment.yml`, or `pip install -r requirements.txt` for the uproot notebook only. |
 | [JLab JupyterHub](https://jupyterhub.jlab.org) | JLab users | All | A JLab account. |
 
@@ -26,6 +26,7 @@ Contents
 * [ROOT](#root)
 * [PyROOT](#pyroot)
 * [Uproot](#uproot)
+* [NPS: finding the π⁰](#nps-finding-the-π⁰)
 * [References](#references)
 
 ## Detectors
@@ -63,6 +64,12 @@ Uproot is a Python library which enables the input and output of ROOT files dire
 Our Uproot tutorial:  <a href="uproot.ipynb">uproot.ipynb</a>
 
 Official Uproot documentation:  <a href="https://uproot.readthedocs.io/en/latest/index.html">https://uproot.readthedocs.io/en/latest/index.html</a>
+
+## NPS: finding the π⁰
+
+A second experiment, in Hall C: the Neutral Particle Spectrometer (NPS) with the HMS. The notebook streams a 17 GB data file from hallaweb, selects events with a scattered electron and two photons, and reconstructs the π⁰ → γγ mass peak.
+
+Our NPS tutorial:  <a href="nps.ipynb">nps.ipynb</a>
 
 ## References
 

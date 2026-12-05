@@ -29,6 +29,9 @@ project:
         - file: uproot.ipynb
         - file: pyroot.ipynb
         - file: root.ipynb
+    - title: Find a particle
+      children:
+        - file: nps.ipynb
     - title: For teachers
       children:
         - file: teachers.md

@@ -23,6 +23,9 @@ No physics or programming background is assumed beyond high school.
    at CERN and Jefferson Lab, from Python. Includes selecting elastic
    scattering events with cuts.
 5. **[ROOT C++](root.ipynb)**: ROOT in its native language.
+6. **[Finding the π⁰ with NPS](nps.ipynb)**: a second experiment, in Hall C.
+   Read a 17 GB file over the internet, select events with an electron and two
+   photons, and reconstruct the π⁰ mass peak.
 
 ## Running the code
 
@@ -31,7 +34,7 @@ You can read every page here with its results. To run and change the code:
 | Where | What you need | Notebooks |
 |---|---|---|
 | [mybinder.org](https://mybinder.org/v2/gh/camsonne/JLab-analysis-tutorials/main?urlpath=lab) | Nothing; opens in your browser. The first start can take a few minutes, and your changes are not saved. | All |
-| [Google Colab](https://colab.research.google.com/github/camsonne/JLab-analysis-tutorials/blob/main/uproot.ipynb) | A Google account | Uproot |
+| [Google Colab](https://colab.research.google.com/github/camsonne/JLab-analysis-tutorials/blob/main/uproot.ipynb) | A Google account | Uproot, [NPS](https://colab.research.google.com/github/camsonne/JLab-analysis-tutorials/blob/main/nps.ipynb) |
 | Your computer | Install [conda or mamba](https://conda-forge.org/download/), then `mamba env create -f binder/environment.yml` | All |
 | [JLab JupyterHub](https://jupyterhub.jlab.org) | A Jefferson Lab account | All |
 
