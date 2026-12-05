@@ -36,6 +36,7 @@ site:
   template: book-theme
   options:
     folders: true
+    logo_text: JLab Data Analysis Tutorials
   actions:
     - title: Launch on Binder
       url: https://mybinder.org/v2/gh/camsonne/JLab-analysis-tutorials/main?urlpath=lab
